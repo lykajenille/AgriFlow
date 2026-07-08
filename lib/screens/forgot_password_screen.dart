@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
-import 'dart:convert';
 
 class ForgotPasswordScreen extends StatefulWidget {
   const ForgotPasswordScreen({super.key});
@@ -49,45 +47,11 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       successMessage = '';
     });
 
-    var url = Uri.parse(
-      'http://10.0.2.2/agriflow_api/request_password_reset.php',
-    );
-
-    try {
-      var response = await http
-          .post(url, body: {'email': emailController.text})
-          .timeout(const Duration(seconds: 10));
-
-      if (response.statusCode == 200) {
-        var data = json.decode(response.body);
-
-        if (data['success'] == true) {
-          setState(() {
-            successMessage = 'Verification code sent to your email!';
-            errorMessage = '';
-            _currentStep = 1;
-          });
-        } else {
-          setState(() {
-            errorMessage = data['message'] ?? 'Email not found';
-          });
-        }
-      } else {
-        setState(() {
-          errorMessage = 'Server error: ${response.statusCode}';
-        });
-      }
-    } catch (e) {
-      setState(() {
-        errorMessage = 'Error connecting to API: ${e.toString()}';
-      });
-    } finally {
-      if (mounted) {
-        setState(() {
-          isLoading = false;
-        });
-      }
-    }
+    setState(() {
+      isLoading = false;
+      errorMessage =
+          'Password reset is not connected to a backend endpoint yet.';
+    });
   }
 
   Future<void> _verifyCode() async {
@@ -104,46 +68,11 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       successMessage = '';
     });
 
-    var url = Uri.parse('http://10.0.2.2/agriflow_api/verify_reset_code.php');
-
-    try {
-      var response = await http
-          .post(
-            url,
-            body: {'email': emailController.text, 'code': codeController.text},
-          )
-          .timeout(const Duration(seconds: 10));
-
-      if (response.statusCode == 200) {
-        var data = json.decode(response.body);
-
-        if (data['success'] == true) {
-          setState(() {
-            successMessage = 'Code verified! Enter your new password.';
-            errorMessage = '';
-            _currentStep = 2;
-          });
-        } else {
-          setState(() {
-            errorMessage = data['message'] ?? 'Invalid verification code';
-          });
-        }
-      } else {
-        setState(() {
-          errorMessage = 'Server error: ${response.statusCode}';
-        });
-      }
-    } catch (e) {
-      setState(() {
-        errorMessage = 'Error connecting to API: ${e.toString()}';
-      });
-    } finally {
-      if (mounted) {
-        setState(() {
-          isLoading = false;
-        });
-      }
-    }
+    setState(() {
+      isLoading = false;
+      errorMessage =
+          'Password reset is not connected to a backend endpoint yet.';
+    });
   }
 
   Future<void> _resetPassword() async {
@@ -172,56 +101,11 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       successMessage = '';
     });
 
-    var url = Uri.parse('http://10.0.2.2/agriflow_api/reset_password.php');
-
-    try {
-      var response = await http
-          .post(
-            url,
-            body: {
-              'email': emailController.text,
-              'code': codeController.text,
-              'new_password': newPasswordController.text,
-            },
-          )
-          .timeout(const Duration(seconds: 10));
-
-      if (response.statusCode == 200) {
-        var data = json.decode(response.body);
-
-        if (data['success'] == true) {
-          setState(() {
-            successMessage =
-                'Password reset successfully! Redirecting to login...';
-            errorMessage = '';
-          });
-          // Redirect to login after 2 seconds
-          Future.delayed(Duration(seconds: 2), () {
-            if (mounted) {
-              Navigator.pop(context);
-            }
-          });
-        } else {
-          setState(() {
-            errorMessage = data['message'] ?? 'Password reset failed';
-          });
-        }
-      } else {
-        setState(() {
-          errorMessage = 'Server error: ${response.statusCode}';
-        });
-      }
-    } catch (e) {
-      setState(() {
-        errorMessage = 'Error connecting to API: ${e.toString()}';
-      });
-    } finally {
-      if (mounted) {
-        setState(() {
-          isLoading = false;
-        });
-      }
-    }
+    setState(() {
+      isLoading = false;
+      errorMessage =
+          'Password reset is not connected to a backend endpoint yet.';
+    });
   }
 
   @override

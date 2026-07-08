@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/user.dart';
+import '../services/auth_service.dart';
 import 'farmer/farmer_home.dart';
 import 'farmer/farmer_farms.dart';
 import 'farmer/farmer_crops.dart';
@@ -27,7 +28,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
     setState(() => _selectedIndex = index);
   }
 
-  void _logout() {
+  Future<void> _logout() async {
+    await AuthService.clearSession();
+    if (!mounted) return;
     Navigator.pushAndRemoveUntil(
       context,
       MaterialPageRoute(builder: (_) => const LoginScreen()),
@@ -68,12 +71,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
               child: const Icon(Icons.add, color: Colors.white),
             )
           : _selectedIndex == 2
-              ? FloatingActionButton(
-                  backgroundColor: Colors.teal,
-                  onPressed: () => _cropsKey.currentState?.showAddCropDialog(),
-                  child: const Icon(Icons.add, color: Colors.white),
-                )
-              : null,
+          ? FloatingActionButton(
+              backgroundColor: Colors.teal,
+              onPressed: () => _cropsKey.currentState?.showAddCropDialog(),
+              child: const Icon(Icons.add, color: Colors.white),
+            )
+          : null,
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _selectedIndex,
         onTap: _onNavTap,
@@ -82,10 +85,22 @@ class _DashboardScreenState extends State<DashboardScreen> {
         unselectedItemColor: Colors.grey[400],
         backgroundColor: Colors.white,
         items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home_rounded), label: 'Home'),
-          BottomNavigationBarItem(icon: Icon(Icons.agriculture_rounded), label: 'Farms'),
-          BottomNavigationBarItem(icon: Icon(Icons.eco_rounded), label: 'Crops'),
-          BottomNavigationBarItem(icon: Icon(Icons.assessment_rounded), label: 'Reports'),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home_rounded),
+            label: 'Home',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.agriculture_rounded),
+            label: 'Farms',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.eco_rounded),
+            label: 'Crops',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.assessment_rounded),
+            label: 'Reports',
+          ),
         ],
       ),
     );

@@ -70,10 +70,10 @@ lib/
 └── widgets/
     └── custom_button.dart
 
-php_backend/agriflow_api/
+Agriflow-API/
 ├── config.php                   # DB credentials
 ├── db_connect.php               # DB connection
-├── setup_database.php           # migrate:fresh --seed
+├── setup_database.php           # local migrate:fresh --seed utility
 ├── setup.sql                    # SQL schema reference
 ├── login.php                    # Login (username or email)
 ├── signup.php                   # Register new user
@@ -123,17 +123,19 @@ flutter pub get
    **Windows (symlink):**
    ```powershell
    # Run as Administrator
-   New-Item -ItemType SymbolicLink -Path "C:\xampp\htdocs\agriflow_api" -Target "<your-path>\AgriFlow\php_backend\agriflow_api"
+   New-Item -ItemType SymbolicLink -Path "C:\xampp\htdocs\agriflow_api" -Target "<your-path>\AgriFlow\Agriflow-API"
    ```
 
    **Or just copy:**
    ```powershell
-   Copy-Item -Recurse "php_backend\agriflow_api" "C:\xampp\htdocs\agriflow_api"
+   Copy-Item -Recurse "Agriflow-API" "C:\xampp\htdocs\agriflow_api"
    ```
 
-3. Run the database setup (creates the `agriflow` database + tables + demo users):
+3. Run the database setup locally only (creates the `agriflow` database + tables + demo users):
    - Open your browser and go to: `http://localhost/agriflow_api/setup_database.php`
    - You should see a JSON success response
+
+Public deployments should block `setup_database.php`, `fix_admin.php`, and `setup.sql`. The current `Agriflow-API/.htaccess` denies web access to those utilities.
 
 ### 4. Configure API URL
 
@@ -195,10 +197,14 @@ After running `setup_database.php`:
 | `expenses` | Farm expenses |
 | `harvests` | Harvest records |
 
-To reset the database (drop everything and reseed):
+To reset the database locally (drop everything and reseed):
 ```
 http://localhost/agriflow_api/setup_database.php
 ```
+
+See also:
+- `docs/API_DOCUMENTATION.md`
+- `docs/DATABASE_SCHEMA.md`
 
 ---
 

@@ -23,6 +23,16 @@ class User {
     );
   }
 
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'username': username,
+      'email': email,
+      'full_name': fullName,
+      'role': role,
+    };
+  }
+
   bool isAdmin() {
     return role == "admin";
   }

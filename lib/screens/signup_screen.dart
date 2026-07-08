@@ -1,8 +1,6 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
 
+import '../services/api_services.dart';
 import 'login_screen.dart';
 
 class SignUpScreen extends StatefulWidget {
@@ -16,7 +14,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
   final TextEditingController usernameController = TextEditingController();
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
-  final TextEditingController confirmPasswordController = TextEditingController();
+  final TextEditingController confirmPasswordController =
+      TextEditingController();
   bool isLoading = false;
   String errorMessage = '';
   String successMessage = '';
@@ -91,27 +90,20 @@ class _SignUpScreenState extends State<SignUpScreen> {
       successMessage = '';
     });
 
-    const apiHost = 'https://agriflow.ginxproduction.com';
-
-    final url = Uri.parse('$apiHost/signup.php');
-
     try {
-      var response = await http.post(
-        url,
-            body: {
-              'username': usernameController.text,
-              'email': emailController.text,
-              'password': passwordController.text,
-            },
-          )
-          .timeout(const Duration(seconds: 10));
+      final data = await ApiService.signup(
+        username: usernameController.text,
+        email: emailController.text,
+        password: passwordController.text,
+      );
+      final statusCode = data['status_code'];
 
-      if (response.statusCode == 201 || response.statusCode == 200) {
-        var data = json.decode(response.body);
-
+      if (statusCode == 201 || statusCode == 200) {
         if (data['success'] == true) {
           setState(() {
-            successMessage = data['message'] ?? 'Account created successfully! Please login.';
+            successMessage =
+                data['message'] ??
+                'Account created successfully! Please login.';
             errorMessage = '';
           });
 
@@ -136,7 +128,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
         }
       } else {
         setState(() {
-          errorMessage = 'Server error: ${response.statusCode}';
+          errorMessage = 'Server error: $statusCode';
         });
       }
     } catch (e) {
@@ -222,7 +214,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   prefixIcon: Icon(Icons.lock, color: Colors.green[700]),
                   suffixIcon: IconButton(
                     icon: Icon(
-                      _obscurePassword ? Icons.visibility : Icons.visibility_off,
+                      _obscurePassword
+                          ? Icons.visibility
+                          : Icons.visibility_off,
                       color: Colors.green[700],
                     ),
                     onPressed: () {
@@ -246,10 +240,15 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 obscureText: _obscureConfirmPassword,
                 decoration: InputDecoration(
                   labelText: 'Confirm Password',
-                  prefixIcon: Icon(Icons.lock_outline, color: Colors.green[700]),
+                  prefixIcon: Icon(
+                    Icons.lock_outline,
+                    color: Colors.green[700],
+                  ),
                   suffixIcon: IconButton(
                     icon: Icon(
-                      _obscureConfirmPassword ? Icons.visibility : Icons.visibility_off,
+                      _obscureConfirmPassword
+                          ? Icons.visibility
+                          : Icons.visibility_off,
                       color: Colors.green[700],
                     ),
                     onPressed: () {
@@ -313,12 +312,17 @@ class _SignUpScreenState extends State<SignUpScreen> {
                         width: 20,
                         child: CircularProgressIndicator(
                           strokeWidth: 2,
-                          valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                          valueColor: AlwaysStoppedAnimation<Color>(
+                            Colors.white,
+                          ),
                         ),
                       )
                     : Text(
                         'Create Account',
-                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
               ),
               SizedBox(height: 16),

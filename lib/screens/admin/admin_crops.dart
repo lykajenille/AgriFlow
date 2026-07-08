@@ -36,25 +36,37 @@ class _AdminCropsState extends State<AdminCrops> {
 
   Color _statusColor(String status) {
     switch (status.toLowerCase()) {
-      case 'growing': return Colors.green;
-      case 'harvest ready': return Colors.orange;
-      case 'seedling': return Colors.blue;
-      case 'harvested': return Colors.grey;
-      default: return Colors.teal;
+      case 'growing':
+        return Colors.green;
+      case 'harvest ready':
+        return Colors.orange;
+      case 'seedling':
+        return Colors.blue;
+      case 'harvested':
+        return Colors.grey;
+      default:
+        return Colors.teal;
     }
   }
 
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return const Center(child: CircularProgressIndicator(color: Colors.green));
+      return const Center(
+        child: CircularProgressIndicator(color: Colors.green),
+      );
     }
 
     return RefreshIndicator(
       color: Colors.green,
       onRefresh: _loadCrops,
       child: _crops.isEmpty
-          ? Center(child: Text('No crops found', style: TextStyle(color: Colors.grey[500])))
+          ? Center(
+              child: Text(
+                'No crops found',
+                style: TextStyle(color: Colors.grey[500]),
+              ),
+            )
           : ListView.builder(
               padding: const EdgeInsets.all(16),
               itemCount: _crops.length + 1,
@@ -62,8 +74,14 @@ class _AdminCropsState extends State<AdminCrops> {
                 if (index == 0) {
                   return Padding(
                     padding: const EdgeInsets.only(bottom: 16),
-                    child: Text('Crop Monitoring',
-                        style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Colors.grey[800])),
+                    child: Text(
+                      'Crop Monitoring',
+                      style: TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.grey[800],
+                      ),
+                    ),
                   );
                 }
                 return _cropCard(_crops[index - 1]);
@@ -86,21 +104,33 @@ class _AdminCropsState extends State<AdminCrops> {
         leading: Container(
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
-            color: color.withOpacity(0.1),
+            color: color.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(10),
           ),
           child: Icon(Icons.grass, color: color),
         ),
-        title: Text(c['crop_name'] ?? '', style: const TextStyle(fontWeight: FontWeight.w600)),
-        subtitle: Text('${c['farm_name'] ?? ''} • ${c['owner_name'] ?? ''}', style: const TextStyle(fontSize: 12)),
+        title: Text(
+          c['crop_name'] ?? '',
+          style: const TextStyle(fontWeight: FontWeight.w600),
+        ),
+        subtitle: Text(
+          '${c['farm_name'] ?? ''} • ${c['owner_name'] ?? ''}',
+          style: const TextStyle(fontSize: 12),
+        ),
         trailing: Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
           decoration: BoxDecoration(
-            color: color.withOpacity(0.1),
+            color: color.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(20),
           ),
-          child: Text(status,
-              style: TextStyle(fontSize: 12, color: color, fontWeight: FontWeight.w600)),
+          child: Text(
+            status,
+            style: TextStyle(
+              fontSize: 12,
+              color: color,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
         ),
       ),
     );

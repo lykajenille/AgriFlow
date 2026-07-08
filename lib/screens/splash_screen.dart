@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import '../services/auth_service.dart';
+import 'admin/admin_dashboard.dart';
+import 'dashboard_screen.dart';
 import 'login_screen.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -18,9 +21,20 @@ class _SplashScreenState extends State<SplashScreen> {
   Future<void> _navigateToLogin() async {
     await Future.delayed(const Duration(seconds: 2));
     if (!mounted) return;
+
+    final user = await AuthService.getSavedUser();
+    if (!mounted) return;
+
     Navigator.pushReplacement(
       context,
-      MaterialPageRoute(builder: (_) => LoginScreen()),
+      MaterialPageRoute(
+        builder: (_) {
+          if (user == null) return const LoginScreen();
+          return user.isAdmin()
+              ? AdminDashboard(user: user)
+              : DashboardScreen(userId: user);
+        },
+      ),
     );
   }
 

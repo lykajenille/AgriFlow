@@ -25,7 +25,11 @@ class _FarmerReportsState extends State<FarmerReports> {
     try {
       final data = await ApiService.getReports(widget.user.id!);
       setState(() {
-        _reports = data;
+        if (data is Map<String, dynamic>) {
+          _reports = data['data']?['reports'] ?? data['reports'] ?? [];
+        } else {
+          _reports = data;
+        }
         _loading = false;
       });
     } catch (e) {
@@ -36,7 +40,9 @@ class _FarmerReportsState extends State<FarmerReports> {
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return const Center(child: CircularProgressIndicator(color: Colors.green));
+      return const Center(
+        child: CircularProgressIndicator(color: Colors.green),
+      );
     }
 
     return RefreshIndicator(
@@ -53,7 +59,8 @@ class _FarmerReportsState extends State<FarmerReports> {
   }
 
   Widget _reportCard(Map<String, dynamic> report) {
-    final expenses = double.tryParse(report['total_expenses']?.toString() ?? '0') ?? 0;
+    final expenses =
+        double.tryParse(report['total_expenses']?.toString() ?? '0') ?? 0;
 
     return Card(
       elevation: 0,
@@ -68,7 +75,11 @@ class _FarmerReportsState extends State<FarmerReports> {
             color: Colors.purple[50],
             borderRadius: BorderRadius.circular(12),
           ),
-          child: Icon(Icons.assessment_rounded, color: Colors.purple[700], size: 24),
+          child: Icon(
+            Icons.assessment_rounded,
+            color: Colors.purple[700],
+            size: 24,
+          ),
         ),
         title: Text(
           report['farm_name'] ?? 'Farm',
@@ -90,9 +101,15 @@ class _FarmerReportsState extends State<FarmerReports> {
         children: [
           Icon(Icons.assessment_outlined, size: 60, color: Colors.grey[300]),
           const SizedBox(height: 12),
-          Text('No reports yet', style: TextStyle(fontSize: 16, color: Colors.grey[500])),
+          Text(
+            'No reports yet',
+            style: TextStyle(fontSize: 16, color: Colors.grey[500]),
+          ),
           const SizedBox(height: 4),
-          Text('Add farms and expenses to see reports', style: TextStyle(fontSize: 13, color: Colors.grey[400])),
+          Text(
+            'Add farms and expenses to see reports',
+            style: TextStyle(fontSize: 13, color: Colors.grey[400]),
+          ),
         ],
       ),
     );

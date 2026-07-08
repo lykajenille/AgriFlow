@@ -43,7 +43,9 @@ class _FarmerHomeState extends State<FarmerHome> {
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return const Center(child: CircularProgressIndicator(color: Colors.green));
+      return const Center(
+        child: CircularProgressIndicator(color: Colors.green),
+      );
     }
 
     return RefreshIndicator(
@@ -121,18 +123,30 @@ class _FarmerHomeState extends State<FarmerHome> {
             Row(
               children: [
                 Expanded(
-                  child: _quickAction('Add Farm', Icons.add_business_rounded,
-                      Colors.green, () => widget.onNavigate(1)),
+                  child: _quickAction(
+                    'Add Farm',
+                    Icons.add_business_rounded,
+                    Colors.green,
+                    () => widget.onNavigate(1),
+                  ),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
-                  child: _quickAction('Add Crop', Icons.eco_rounded,
-                      Colors.teal, () => widget.onNavigate(2)),
+                  child: _quickAction(
+                    'Add Crop',
+                    Icons.eco_rounded,
+                    Colors.teal,
+                    () => widget.onNavigate(2),
+                  ),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
-                  child: _quickAction('Reports', Icons.assessment_rounded,
-                      Colors.purple, () => widget.onNavigate(3)),
+                  child: _quickAction(
+                    'Reports',
+                    Icons.assessment_rounded,
+                    Colors.purple,
+                    () => widget.onNavigate(3),
+                  ),
                 ),
               ],
             ),
@@ -164,7 +178,12 @@ class _FarmerHomeState extends State<FarmerHome> {
     return n % 1 == 0 ? n.toInt().toString() : n.toStringAsFixed(1);
   }
 
-  Widget _statCard(String title, String value, IconData icon, MaterialColor color) {
+  Widget _statCard(
+    String title,
+    String value,
+    IconData icon,
+    MaterialColor color,
+  ) {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
@@ -172,7 +191,7 @@ class _FarmerHomeState extends State<FarmerHome> {
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: color.withOpacity(0.08),
+            color: color.withValues(alpha: 0.08),
             blurRadius: 12,
             offset: const Offset(0, 4),
           ),
@@ -225,8 +244,8 @@ class _FarmerHomeState extends State<FarmerHome> {
     final color = status == 'Harvest Ready'
         ? Colors.orange
         : status == 'Growing'
-            ? Colors.green
-            : Colors.blue;
+        ? Colors.green
+        : Colors.blue;
 
     return Card(
       elevation: 0,
@@ -237,7 +256,7 @@ class _FarmerHomeState extends State<FarmerHome> {
         leading: Container(
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
-            color: color.withOpacity(0.1),
+            color: color.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(10),
           ),
           child: Icon(Icons.eco_rounded, color: color, size: 22),
@@ -253,26 +272,35 @@ class _FarmerHomeState extends State<FarmerHome> {
         trailing: Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
           decoration: BoxDecoration(
-            color: color.withOpacity(0.1),
+            color: color.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(20),
           ),
           child: Text(
             status,
-            style: TextStyle(color: color, fontSize: 11, fontWeight: FontWeight.w600),
+            style: TextStyle(
+              color: color,
+              fontSize: 11,
+              fontWeight: FontWeight.w600,
+            ),
           ),
         ),
       ),
     );
   }
 
-  Widget _quickAction(String label, IconData icon, Color color, VoidCallback onTap) {
+  Widget _quickAction(
+    String label,
+    IconData icon,
+    Color color,
+    VoidCallback onTap,
+  ) {
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(14),
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 16),
         decoration: BoxDecoration(
-          color: color.withOpacity(0.08),
+          color: color.withValues(alpha: 0.08),
           borderRadius: BorderRadius.circular(14),
         ),
         child: Column(

@@ -12,6 +12,9 @@
 .swiftpm/
 migrate_working_dir/
 
+# Backend lives in its own git repository.
+Agriflow-API/
+
 # IntelliJ related
 *.iml
 *.ipr

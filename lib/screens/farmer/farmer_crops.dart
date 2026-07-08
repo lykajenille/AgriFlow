@@ -40,7 +40,9 @@ class FarmerCropsState extends State<FarmerCrops> {
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return const Center(child: CircularProgressIndicator(color: Colors.green));
+      return const Center(
+        child: CircularProgressIndicator(color: Colors.green),
+      );
     }
 
     return RefreshIndicator(
@@ -75,7 +77,7 @@ class FarmerCropsState extends State<FarmerCrops> {
                 Container(
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
-                    color: color.withOpacity(0.1),
+                    color: color.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Icon(Icons.eco_rounded, color: color, size: 24),
@@ -100,9 +102,12 @@ class FarmerCropsState extends State<FarmerCrops> {
                   ),
                 ),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 5,
+                  ),
                   decoration: BoxDecoration(
-                    color: color.withOpacity(0.1),
+                    color: color.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Text(
@@ -119,11 +124,19 @@ class FarmerCropsState extends State<FarmerCrops> {
             const SizedBox(height: 12),
             Row(
               children: [
-                if (crop['planting_date'] != null && crop['planting_date'] != '')
-                  _infoChip(Icons.calendar_today, 'Planted: ${crop['planting_date']}'),
-                if (crop['expected_harvest'] != null && crop['expected_harvest'] != '') ...[
+                if (crop['planting_date'] != null &&
+                    crop['planting_date'] != '')
+                  _infoChip(
+                    Icons.calendar_today,
+                    'Planted: ${crop['planting_date']}',
+                  ),
+                if (crop['expected_harvest'] != null &&
+                    crop['expected_harvest'] != '') ...[
                   const SizedBox(width: 10),
-                  _infoChip(Icons.event, 'Harvest: ${crop['expected_harvest']}'),
+                  _infoChip(
+                    Icons.event,
+                    'Harvest: ${crop['expected_harvest']}',
+                  ),
                 ],
               ],
             ),
@@ -173,9 +186,15 @@ class FarmerCropsState extends State<FarmerCrops> {
         children: [
           Icon(Icons.eco_outlined, size: 60, color: Colors.grey[300]),
           const SizedBox(height: 12),
-          Text('No crops yet', style: TextStyle(fontSize: 16, color: Colors.grey[500])),
+          Text(
+            'No crops yet',
+            style: TextStyle(fontSize: 16, color: Colors.grey[500]),
+          ),
           const SizedBox(height: 4),
-          Text('Add a farm first, then plant some crops', style: TextStyle(fontSize: 13, color: Colors.grey[400])),
+          Text(
+            'Add a farm first, then plant some crops',
+            style: TextStyle(fontSize: 13, color: Colors.grey[400]),
+          ),
         ],
       ),
     );
@@ -212,7 +231,9 @@ class FarmerCropsState extends State<FarmerCrops> {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setDialogState) => AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
           title: const Text('Add Crop'),
           content: SingleChildScrollView(
             child: Column(
@@ -224,17 +245,22 @@ class FarmerCropsState extends State<FarmerCrops> {
                 ),
                 const SizedBox(height: 12),
                 DropdownButtonFormField<int>(
-                  value: selectedFarmId,
+                  initialValue: selectedFarmId,
                   decoration: const InputDecoration(labelText: 'Farm *'),
                   items: farms.map<DropdownMenuItem<int>>((f) {
-                    final id = f['id'] is int ? f['id'] : int.tryParse(f['id'].toString()) ?? 0;
-                    return DropdownMenuItem(value: id, child: Text(f['farm_name'] ?? 'Farm'));
+                    final id = f['id'] is int
+                        ? f['id']
+                        : int.tryParse(f['id'].toString()) ?? 0;
+                    return DropdownMenuItem(
+                      value: id,
+                      child: Text(f['farm_name'] ?? 'Farm'),
+                    );
                   }).toList(),
                   onChanged: (v) => setDialogState(() => selectedFarmId = v),
                 ),
                 const SizedBox(height: 12),
                 DropdownButtonFormField<String>(
-                  value: selectedStatus,
+                  initialValue: selectedStatus,
                   decoration: const InputDecoration(labelText: 'Status'),
                   items: ['Seedling', 'Growing', 'Harvest Ready', 'Harvested']
                       .map((s) => DropdownMenuItem(value: s, child: Text(s)))
@@ -244,9 +270,11 @@ class FarmerCropsState extends State<FarmerCrops> {
                 const SizedBox(height: 12),
                 ListTile(
                   contentPadding: EdgeInsets.zero,
-                  title: Text(plantingDate == null
-                      ? 'Planting Date'
-                      : 'Planted: ${_formatDate(plantingDate!)}'),
+                  title: Text(
+                    plantingDate == null
+                        ? 'Planting Date'
+                        : 'Planted: ${_formatDate(plantingDate!)}',
+                  ),
                   trailing: const Icon(Icons.calendar_today, size: 20),
                   onTap: () async {
                     final picked = await showDatePicker(
@@ -255,14 +283,18 @@ class FarmerCropsState extends State<FarmerCrops> {
                       firstDate: DateTime(2020),
                       lastDate: DateTime(2030),
                     );
-                    if (picked != null) setDialogState(() => plantingDate = picked);
+                    if (picked != null) {
+                      setDialogState(() => plantingDate = picked);
+                    }
                   },
                 ),
                 ListTile(
                   contentPadding: EdgeInsets.zero,
-                  title: Text(harvestDate == null
-                      ? 'Expected Harvest'
-                      : 'Harvest: ${_formatDate(harvestDate!)}'),
+                  title: Text(
+                    harvestDate == null
+                        ? 'Expected Harvest'
+                        : 'Harvest: ${_formatDate(harvestDate!)}',
+                  ),
                   trailing: const Icon(Icons.event, size: 20),
                   onTap: () async {
                     final picked = await showDatePicker(
@@ -271,25 +303,36 @@ class FarmerCropsState extends State<FarmerCrops> {
                       firstDate: DateTime(2020),
                       lastDate: DateTime(2030),
                     );
-                    if (picked != null) setDialogState(() => harvestDate = picked);
+                    if (picked != null) {
+                      setDialogState(() => harvestDate = picked);
+                    }
                   },
                 ),
               ],
             ),
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: const Text('Cancel'),
+            ),
             ElevatedButton(
               style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
               onPressed: () async {
-                if (nameCtrl.text.trim().isEmpty || selectedFarmId == null) return;
+                if (nameCtrl.text.trim().isEmpty || selectedFarmId == null) {
+                  return;
+                }
                 Navigator.pop(ctx);
                 try {
                   await ApiService.addCrop(
                     farmId: selectedFarmId!,
                     cropName: nameCtrl.text.trim(),
-                    plantingDate: plantingDate != null ? _formatDate(plantingDate!) : '',
-                    expectedHarvest: harvestDate != null ? _formatDate(harvestDate!) : '',
+                    plantingDate: plantingDate != null
+                        ? _formatDate(plantingDate!)
+                        : '',
+                    expectedHarvest: harvestDate != null
+                        ? _formatDate(harvestDate!)
+                        : '',
                     status: selectedStatus,
                   );
                   _loadCrops();
@@ -303,5 +346,6 @@ class FarmerCropsState extends State<FarmerCrops> {
     );
   }
 
-  String _formatDate(DateTime d) => '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+  String _formatDate(DateTime d) =>
+      '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 }

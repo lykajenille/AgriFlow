@@ -1,6 +1,7 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:agriflow/screens/login_screen.dart';
 import 'package:agriflow/models/user.dart';
+import 'package:agriflow/services/auth_service.dart';
 import 'admin_overview.dart';
 import 'admin_users.dart';
 import 'admin_farms.dart';
@@ -43,8 +44,11 @@ class _AdminDashboardState extends State<AdminDashboard> {
             child: const Text('Cancel'),
           ),
           ElevatedButton(
-            onPressed: () {
-              Navigator.of(context).pushAndRemoveUntil(
+            onPressed: () async {
+              final navigator = Navigator.of(context);
+              await AuthService.clearSession();
+              if (!mounted) return;
+              navigator.pushAndRemoveUntil(
                 MaterialPageRoute(builder: (_) => const LoginScreen()),
                 (route) => false,
               );
@@ -157,7 +161,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
               children: [
                 CircleAvatar(
                   radius: 32,
-                  backgroundColor: Colors.white.withOpacity(0.2),
+                  backgroundColor: Colors.white.withValues(alpha: 0.2),
                   child: Text(
                     widget.user.username[0].toUpperCase(),
                     style: const TextStyle(
@@ -178,10 +182,12 @@ class _AdminDashboardState extends State<AdminDashboard> {
                 ),
                 const SizedBox(height: 4),
                 Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 3,
+                  ),
                   decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.2),
+                    color: Colors.white.withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: const Text(

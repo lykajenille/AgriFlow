@@ -2,18 +2,45 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 class ApiService {
-  static const String baseUrl = "https://agriflow.ginxproduction.com";
+  static const String baseUrl = String.fromEnvironment(
+    'API_BASE_URL',
+    defaultValue: 'https://agriflow.ginxproduction.com',
+  );
 
   static Future<Map<String, dynamic>> login(
-      String username, String password) async {
+    String username,
+    String password,
+  ) async {
     final response = await http.post(
       Uri.parse("$baseUrl/login.php"),
-      body: {
-        "username": username,
-        "password": password,
-      },
+      body: {"username": username, "password": password},
     );
     return jsonDecode(response.body);
+  }
+
+  static Future<Map<String, dynamic>> signup({
+    required String username,
+    required String email,
+    required String password,
+  }) async {
+    final response = await http
+        .post(
+          Uri.parse("$baseUrl/signup.php"),
+          body: {"username": username, "email": email, "password": password},
+        )
+        .timeout(const Duration(seconds: 10));
+
+    final data = jsonDecode(response.body);
+    if (data is Map<String, dynamic>) {
+      return {...data, "status_code": response.statusCode};
+    }
+
+    return {
+      "success": false,
+      "message": "Unexpected signup response.",
+      "errors": {"response": data},
+      "status_code": response.statusCode,
+    };
   }
 
   // ── Dashboard Stats ──
@@ -79,7 +106,7 @@ class ApiService {
   }
 
   // ── Reports ──
-  static Future<List<dynamic>> getReports(int userId) async {
+  static Future<dynamic> getReports(int userId) async {
     final response = await http.get(
       Uri.parse("$baseUrl/get_reports.php?user_id=$userId"),
     );
@@ -110,30 +137,22 @@ class ApiService {
   // ══════════════════════════════════
 
   static Future<Map<String, dynamic>> getAdminStats() async {
-    final response = await http.get(
-      Uri.parse("$baseUrl/admin_stats.php"),
-    );
+    final response = await http.get(Uri.parse("$baseUrl/admin_stats.php"));
     return jsonDecode(response.body);
   }
 
   static Future<Map<String, dynamic>> getAdminUsers() async {
-    final response = await http.get(
-      Uri.parse("$baseUrl/admin_get_users.php"),
-    );
+    final response = await http.get(Uri.parse("$baseUrl/admin_get_users.php"));
     return jsonDecode(response.body);
   }
 
   static Future<Map<String, dynamic>> getAdminFarms() async {
-    final response = await http.get(
-      Uri.parse("$baseUrl/admin_get_farms.php"),
-    );
+    final response = await http.get(Uri.parse("$baseUrl/admin_get_farms.php"));
     return jsonDecode(response.body);
   }
 
   static Future<Map<String, dynamic>> getAdminCrops() async {
-    final response = await http.get(
-      Uri.parse("$baseUrl/admin_get_crops.php"),
-    );
+    final response = await http.get(Uri.parse("$baseUrl/admin_get_crops.php"));
     return jsonDecode(response.body);
   }
 

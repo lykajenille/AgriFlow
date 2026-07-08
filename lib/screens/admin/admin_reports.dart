@@ -39,7 +39,9 @@ class _AdminReportsState extends State<AdminReports> {
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return const Center(child: CircularProgressIndicator(color: Colors.green));
+      return const Center(
+        child: CircularProgressIndicator(color: Colors.green),
+      );
     }
 
     return RefreshIndicator(
@@ -51,35 +53,64 @@ class _AdminReportsState extends State<AdminReports> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Reports & Analytics',
-                style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Colors.grey[800])),
+            Text(
+              'Reports & Analytics',
+              style: TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.bold,
+                color: Colors.grey[800],
+              ),
+            ),
             const SizedBox(height: 8),
-            Text('Farm performance overview from the database.',
-                style: TextStyle(color: Colors.grey[600])),
+            Text(
+              'Farm performance overview from the database.',
+              style: TextStyle(color: Colors.grey[600]),
+            ),
             const SizedBox(height: 20),
 
             // Summary cards
             if (_summary != null)
               Row(
                 children: [
-                  Expanded(child: _summaryCard('Total Expenses',
-                      '₱${_formatNum(_summary!['total_expenses'] ?? 0)}', Colors.red)),
+                  Expanded(
+                    child: _summaryCard(
+                      'Total Expenses',
+                      '₱${_formatNum(_summary!['total_expenses'] ?? 0)}',
+                      Colors.red,
+                    ),
+                  ),
                   const SizedBox(width: 12),
-                  Expanded(child: _summaryCard('Total Harvests',
-                      '${_formatNum(_summary!['total_harvests'] ?? 0)} t', Colors.green)),
+                  Expanded(
+                    child: _summaryCard(
+                      'Total Harvests',
+                      '${_formatNum(_summary!['total_harvests'] ?? 0)} t',
+                      Colors.green,
+                    ),
+                  ),
                 ],
               ),
             const SizedBox(height: 24),
 
-            Text('Per-Farm Breakdown',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.grey[800])),
+            Text(
+              'Per-Farm Breakdown',
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+                color: Colors.grey[800],
+              ),
+            ),
             const SizedBox(height: 12),
 
             if (_reports.isEmpty)
-              Center(child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Text('No farm data yet', style: TextStyle(color: Colors.grey[500])),
-              ))
+              Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Text(
+                    'No farm data yet',
+                    style: TextStyle(color: Colors.grey[500]),
+                  ),
+                ),
+              )
             else
               ..._reports.map((r) => _reportCard(r)),
           ],
@@ -100,22 +131,37 @@ class _AdminReportsState extends State<AdminReports> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(14),
-        boxShadow: [BoxShadow(color: color.withOpacity(0.08), blurRadius: 10, offset: const Offset(0, 3))],
+        boxShadow: [
+          BoxShadow(
+            color: color.withValues(alpha: 0.08),
+            blurRadius: 10,
+            offset: const Offset(0, 3),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(title, style: TextStyle(color: Colors.grey[600], fontSize: 13)),
           const SizedBox(height: 6),
-          Text(value, style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: color)),
+          Text(
+            value,
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+              color: color,
+            ),
+          ),
         ],
       ),
     );
   }
 
   Widget _reportCard(Map<String, dynamic> r) {
-    final expenses = double.tryParse(r['total_expenses']?.toString() ?? '0') ?? 0;
-    final harvests = double.tryParse(r['total_harvests']?.toString() ?? '0') ?? 0;
+    final expenses =
+        double.tryParse(r['total_expenses']?.toString() ?? '0') ?? 0;
+    final harvests =
+        double.tryParse(r['total_harvests']?.toString() ?? '0') ?? 0;
     final crops = r['crop_count'] ?? 0;
 
     return Card(
@@ -136,17 +182,28 @@ class _AdminReportsState extends State<AdminReports> {
                     color: Colors.purple[50],
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  child: Icon(Icons.agriculture_rounded, color: Colors.purple[700], size: 22),
+                  child: Icon(
+                    Icons.agriculture_rounded,
+                    color: Colors.purple[700],
+                    size: 22,
+                  ),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(r['farm_name'] ?? 'Farm',
-                          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
-                      Text('Owner: ${r['owner_name'] ?? 'Unknown'}',
-                          style: TextStyle(fontSize: 12, color: Colors.grey[500])),
+                      Text(
+                        r['farm_name'] ?? 'Farm',
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 15,
+                        ),
+                      ),
+                      Text(
+                        'Owner: ${r['owner_name'] ?? 'Unknown'}',
+                        style: TextStyle(fontSize: 12, color: Colors.grey[500]),
+                      ),
                     ],
                   ),
                 ),
@@ -157,9 +214,17 @@ class _AdminReportsState extends State<AdminReports> {
               children: [
                 _chip(Icons.eco, '$crops crops', Colors.teal),
                 const SizedBox(width: 8),
-                _chip(Icons.receipt_long, '₱${expenses.toStringAsFixed(0)}', Colors.orange),
+                _chip(
+                  Icons.receipt_long,
+                  '₱${expenses.toStringAsFixed(0)}',
+                  Colors.orange,
+                ),
                 const SizedBox(width: 8),
-                _chip(Icons.inventory_2, '${harvests.toStringAsFixed(1)} t', Colors.green),
+                _chip(
+                  Icons.inventory_2,
+                  '${harvests.toStringAsFixed(1)} t',
+                  Colors.green,
+                ),
               ],
             ),
           ],
@@ -172,7 +237,7 @@ class _AdminReportsState extends State<AdminReports> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.08),
+        color: color.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(20),
       ),
       child: Row(
@@ -180,7 +245,14 @@ class _AdminReportsState extends State<AdminReports> {
         children: [
           Icon(icon, size: 13, color: color),
           const SizedBox(width: 4),
-          Text(label, style: TextStyle(fontSize: 11, color: color, fontWeight: FontWeight.w600)),
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 11,
+              color: color,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
         ],
       ),
     );
